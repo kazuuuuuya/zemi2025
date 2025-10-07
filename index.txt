@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>おむすび ごろり - さいたま市の隠れ家</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Yuji+Syuku&display=swap" rel="stylesheet">
+    <style>
+        /*
+        Theme Colors:
+        - Warm Beige: #F3EADF
+        - Deep Brown: #5C3A21
+        - Gentle Green: #6B8E23
+        */
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #F3EADF; /* Warm Beige */
+            color: #5C3A21; /* Deep Brown */
+        }
+        h1, h2, h3, .font-yuji {
+            font-family: 'Yuji Syuku', serif;
+        }
+        .hero-section {
+            background-size: cover;
+            background-position: center;
+            transition: background-image 1s ease-in-out;
+        }
+        .loader {
+            border: 4px solid #f3f3f3; /* Light grey */
+            border-top: 4px solid #8B4513; /* Deep Brown */
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .image-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 75%; /* 4:3 aspect ratio */
+            background-color: #e2e8f0; /* slate-200 */
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+        .image-container .loader-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .image-container img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .bg-warm-beige { background-color: #F3EADF; }
+        .bg-deep-brown { background-color: #5C3A21; }
+        .text-deep-brown { color: #5C3A21; }
+        .text-gentle-green { color: #6B8E23; }
+        .hover\:text-gentle-green:hover { color: #6B8E23; }
+        .shadow-custom { box-shadow: 0 4px 6px rgba(92, 58, 33, 0.2); }
+    </style>
+</head>
+<body class="bg-warm-beige text-deep-brown">
+
+    <!-- Header -->
+    <header class="bg-warm-beige/80 backdrop-blur-sm shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-3xl font-yuji text-deep-brown">おむすび ごろり</div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#concept" class="text-deep-brown hover:text-gentle-green">こだわり</a>
+                <a href="#menu" class="text-deep-brown hover:text-gentle-green">お品書き</a>
+                <a href="#gallery" class="text-deep-brown hover:text-gentle-green">店の様子</a>
+                <a href="#faq" class="text-deep-brown hover:text-gentle-green">よくある質問</a>
+                <a href="#info" class="text-deep-brown hover:text-gentle-green">店舗情報</a>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-deep-brown focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pt-2 pb-4">
+             <a href="#concept" class="block py-2 text-deep-brown hover:text-gentle-green">こだわり</a>
+             <a href="#menu" class="block py-2 text-deep-brown hover:text-gentle-green">お品書き</a>
+             <a href="#gallery" class="block py-2 text-deep-brown hover:text-gentle-green">店の様子</a>
+             <a href="#faq" class="block py-2 text-deep-brown hover:text-gentle-green">よくある質問</a>
+             <a href="#info" class="block py-2 text-deep-brown hover:text-gentle-green">店舗情報</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section h-[60vh] md:h-[80vh] bg-gray-400 flex items-center justify-center text-white relative">
+            <div class="absolute inset-0 bg-black opacity-30"></div>
+            <div class="loader-container absolute inset-0 flex justify-center items-center" id="hero-bg-spinner">
+                <div class="loader"></div>
+            </div>
+            <img id="hero-bg-img" class="hidden" alt="">
+            <div class="text-center z-10 p-4">
+                <h1 class="text-4xl md:text-6xl font-yuji leading-tight mb-4 drop-shadow-lg">
+                    ひとくちで、ほろり。
+                </h1>
+                <p class="text-lg md:text-2xl drop-shadow-md">心を満たす、手むすびの味。</p>
+            </div>
+        </section>
+
+        <!-- Concept Section -->
+        <section id="concept" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="md:flex md:items-center md:space-x-12">
+                    <div class="md:w-1/2 mb-8 md:mb-0">
+                        <div class="image-container shadow-custom">
+                            <div class="loader-container" id="concept-img-spinner"><div class="loader"></div></div>
+                            <img id="concept-img" src="" alt="老夫婦がおむすびを握る様子" class="opacity-0 transition-opacity duration-1000">
+                        </div>
+                    </div>
+                    <div class="md:w-1/2">
+                        <h2 class="text-4xl text-deep-brown mb-4 font-yuji">ふっくら、愛情、ていねいに。</h2>
+                        <p class="text-gray-700 leading-relaxed">
+                            「ごろり」は、さいたま市の片隅で、老夫婦が営む小さなおむすび屋です。毎朝、羽釜で炊き上げるつやつやのコシヒカリ。一つひとつ、心を込めて、ふっくらとむすびます。派手さはありませんが、どこか懐かしくて、毎日でも食べたくなる。そんな「いつもの味」をご用意して、皆様のお越しを心よりお待ちしております。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="menu" class="py-20 bg-warm-beige">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-yuji text-center text-deep-brown mb-12">本日のお品書き</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-lg shadow-custom overflow-hidden">
+                        <div class="image-container">
+                             <div class="loader-container" id="menu-img-1-spinner"><div class="loader"></div></div>
+                             <img id="menu-img-1" src="" alt="定番の塩むすび" class="opacity-0 transition-opacity duration-1000">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-yuji text-deep-brown mb-2">定番の塩むすび</h3>
+                            <p class="text-gray-700">新潟産のコシヒカリと天然の海塩だけでむすんだ、ごまかしのきかない一品。お米本来の甘みが口いっぱいに広がります。</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-custom overflow-hidden">
+                        <div class="image-container">
+                            <div class="loader-container" id="menu-img-2-spinner"><div class="loader"></div></div>
+                            <img id="menu-img-2" src="" alt="自家製鮭のほぐし身" class="opacity-0 transition-opacity duration-1000">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-yuji text-deep-brown mb-2">自家製 鮭のほぐし身</h3>
+                            <p class="text-gray-700">香ばしく焼き上げた鮭を、ていねいに手でほぐしました。ほどよい塩気と、鮭の旨味がごはんとよく合います。</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-custom overflow-hidden">
+                        <div class="image-container">
+                             <div class="loader-container" id="menu-img-3-spinner"><div class="loader"></div></div>
+                             <img id="menu-img-3" src="" alt="おばあちゃんの梅おかか" class="opacity-0 transition-opacity duration-1000">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-yuji text-deep-brown mb-2">おばあちゃんの梅おかか</h3>
+                            <p class="text-gray-700">紀州の南高梅をたたき、おかかと和えた昔ながらの味。さっぱりとした酸味が食欲をそそる、長年愛されるおむすびです。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Gallery Section -->
+        <section id="gallery" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-yuji text-center text-deep-brown mb-12">店の様子</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="image-container shadow-custom">
+                        <div class="loader-container" id="gallery-img-1-spinner"><div class="loader"></div></div>
+                        <img id="gallery-img-1" src="" alt="温かみのある木の内装" class="opacity-0 transition-opacity duration-1000">
+                    </div>
+                     <div class="image-container shadow-custom">
+                        <div class="loader-container" id="gallery-img-2-spinner"><div class="loader"></div></div>
+                        <img id="gallery-img-2" src="" alt="静かな通りに佇む店の外観" class="opacity-0 transition-opacity duration-1000">
+                    </div>
+                     <div class="image-container shadow-custom">
+                        <div class="loader-container" id="gallery-img-3-spinner"><div class="loader"></div></div>
+                        <img id="gallery-img-3" src="" alt="竹かごに盛られたおむすび" class="opacity-0 transition-opacity duration-1000">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="py-20 bg-warm-beige">
+            <div class="container mx-auto px-6 max-w-3xl">
+                <h2 class="text-4xl font-yuji text-center text-deep-brown mb-12">よくある質問</h2>
+                <div class="space-y-4">
+                    <div class="bg-white p-6 rounded-lg shadow-custom">
+                        <h3 class="font-bold text-lg text-gentle-green mb-2">Q. 予約や取り置きはできますか？</h3>
+                        <p class="text-gray-700">A. はい、お電話でのお持ち帰りのご注文（お取り置き）を承っております。店内が小さいため、お席のご予約は受け付けておりません。ご了承ください。</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-custom">
+                        <h3 class="font-bold text-lg text-gentle-green mb-2">Q. 何時ごろに売り切れますか？</h3>
+                        <p class="text-gray-700">A. 日にもよりますが、お昼過ぎには品薄になることが多いです。早めのご来店をおすすめしております。</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-custom">
+                        <h3 class="font-bold text-lg text-gentle-green mb-2">Q. 材料にはこだわっていますか？</h3>
+                        <p class="text-gray-700">A. はい、お米は新潟の契約農家さんから直接仕入れるコシヒカリを、海苔や塩も長年付き合いのあるお店から良いものだけを選んで使っております。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Store Info Section -->
+        <section id="info" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-yuji text-center text-deep-brown mb-12">店舗情報</h2>
+                <div class="md:flex md:space-x-12 items-center">
+                    <div class="md:w-1/2 mb-8 md:mb-0">
+                        <ul class="space-y-4 text-gray-700 text-lg">
+                            <li><strong>住所:</strong> 埼玉県さいたま市北区盆栽町1-2-3 (サンプル)</li>
+                            <li><strong>営業時間:</strong> 10:00 〜 売り切れ次第終了</li>
+                            <li><strong>定休日:</strong> 日曜日・月曜日</li>
+                            <li><strong>電話番号:</strong> 048-123-4567</li>
+                        </ul>
+                    </div>
+                    <div class="md:w-1/2 h-80 rounded-lg overflow-hidden shadow-custom">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12920.10825964868!2d139.62319234127056!3d35.92138770146931!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6018c15b3a32f6bd%3A0x92f6163e23f39007!2z5aSn5Y-455S66Iqx6LOA55S6!5e0!3m2!1sja!2sjp!4v1672531200001!5m2!1sja!2sjp"
+                            width="100%"
+                            height="100%"
+                            style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-deep-brown text-warm-beige py-6">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; <span id="current-year"></span> おむすび ごろり All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module">
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        
+        // --- AI Image Generation ---
+        const imagesToGenerate = [
+            { id: 'hero-bg', prompt: 'A beautifully arranged platter of various Japanese onigiri (rice balls) on a rustic wooden table. Soft, warm morning light streams in from a window, creating a cozy and inviting atmosphere. shallow depth of field, photorealistic, food photography.' },
+            { id: 'concept-img', prompt: 'An elderly, kind Japanese couple smiling warmly as they work together making onigiri in a traditional, sunlit kitchen. The scene is full of love and nostalgia. photorealistic, gentle lighting.' },
+            { id: 'menu-img-1', prompt: 'A perfectly shaped, classic Japanese shio musubi (salted rice ball) wrapped in crisp nori seaweed, placed on a simple ceramic dish. Steam is gently rising from the rice. Close-up shot, minimalist, photorealistic, food photography.' },
+            { id: 'menu-img-2', prompt: 'A Japanese onigiri cut in half, revealing a generous filling of vibrant pink, flaky grilled salmon. The rice is glistening. Close-up, macro shot, delicious, photorealistic, food photography.' },
+            { id: 'menu-img-3', prompt: 'A rustic, hand-made onigiri with a traditional umeboshi (pickled plum) and katsuobushi (bonito flakes) filling peeking out. Placed on a dark, textured plate. photorealistic, traditional Japanese aesthetic.' },
+            { id: 'gallery-img-1', prompt: 'The interior of a small, cozy Japanese onigiri shop with a wooden counter, warm lighting, and traditional decor. An elderly woman is smiling behind the counter. The atmosphere is welcoming and nostalgic. photorealistic.' },
+            { id: 'gallery-img-2', prompt: 'The charming exterior of a small, traditional Japanese shop with a blue noren curtain that says "おむすび" (Omusubi). It is located on a quiet, peaceful street in a Japanese town. photorealistic, warm afternoon light.' },
+            { id: 'gallery-img-3', prompt: 'Several different types of Japanese onigiri arranged neatly in a bamboo basket. The rice balls look fresh and delicious. Natural lighting, high detail, photorealistic, food photography.' }
+        ];
+        
+        const apiKey = "";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${apiKey}`;
+
+        async function generateImage(prompt) {
+             const payload = { instances: [{ prompt: prompt }], parameters: { sampleCount: 1 } };
+             let response;
+             let delay = 1000;
+             for (let i = 0; i < 5; i++) {
+                 try {
+                     response = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                     if (response.ok) {
+                         const result = await response.json();
+                         if (result.predictions && result.predictions.length > 0 && result.predictions[0].bytesBase64Encoded) {
+                             return result.predictions[0].bytesBase64Encoded;
+                         } else { throw new Error('Invalid response structure from API'); }
+                     } else if (response.status === 429) {
+                         await new Promise(resolve => setTimeout(resolve, delay));
+                         delay *= 2;
+                     } else { throw new Error(`API request failed with status ${response.status}`); }
+                 } catch (error) {
+                     if (i === 4) throw error;
+                     await new Promise(resolve => setTimeout(resolve, delay));
+                     delay *= 2;
+                 }
+             }
+             throw new Error('Failed to generate image after multiple retries.');
+        }
+
+        async function loadImagesSequentially() {
+            for (const imageInfo of imagesToGenerate) {
+                const spinnerId = `${imageInfo.id}-spinner`;
+                const imageElementId = imageInfo.id.includes('bg') ? `${imageInfo.id}-img` : imageInfo.id;
+                
+                const spinnerElement = document.getElementById(spinnerId);
+                const imgElement = document.getElementById(imageElementId);
+
+                if (!spinnerElement || !imgElement) {
+                    if (!spinnerElement) console.error(`Spinner element not found for ID: ${spinnerId}`);
+                    if (!imgElement) console.error(`Image element not found for ID: ${imageElementId}`);
+                    continue;
+                }
+                
+                spinnerElement.classList.remove('hidden');
+
+                try {
+                    const base64Data = await generateImage(imageInfo.prompt);
+                    const imageUrl = `data:image/png;base64,${base64Data}`;
+
+                    if (imageInfo.id === 'hero-bg') {
+                        const heroSection = document.getElementById('hero');
+                        heroSection.style.backgroundImage = `url(${imageUrl})`;
+                    } else {
+                        imgElement.src = imageUrl;
+                        imgElement.onload = () => {
+                           imgElement.classList.remove('opacity-0');
+                        };
+                    }
+                } catch (error) {
+                    console.error(`Failed to generate image for ${imageInfo.id}:`, error);
+                     if (imageInfo.id !== 'hero-bg') {
+                         imgElement.src = 'https://placehold.co/800x600/e2e8f0/475569?text=Image+Error';
+                         imgElement.classList.remove('opacity-0');
+                     }
+                } finally {
+                    if(spinnerElement) {
+                        spinnerElement.classList.add('hidden');
+                    }
+                }
+            }
+        }
+        
+        window.addEventListener('load', loadImagesSequentially);
+    </script>
+</body>
+</html>
